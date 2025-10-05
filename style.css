@@ -1,0 +1,82 @@
+/* Global body style untuk semua halaman */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: url("images/background.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  /* Hapus display:flex dan centering di sini */
+}
+
+/* Overlay gelap agar konten lebih jelas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1); /* lebih cerah */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Agar konten utama di atas overlay */
+.container,
+.row,
+.card,
+h3,
+.col-md-4 {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pesan error login */
+.error-message {
+  color: #ff4d4f;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Animasi untuk elemen dengan kelas .pulse dan .bounce */
+.pulse {
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 #00e676);
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px #00e676);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 #00e676);
+  }
+}
+
+.bounce {
+  animation: bounce 1.2s infinite;
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.icon-title {
+  vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .login-container {
+    padding: 20px 10px;
+    max-width: 95vw;
+  }
+}
